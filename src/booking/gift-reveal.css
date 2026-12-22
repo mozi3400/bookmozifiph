@@ -30,18 +30,26 @@ body:has(.gc-reveal[open]) .gc-tilt{visibility:hidden}
 .gc-audio:not([hidden]){display:inline-flex;align-items:center;gap:8px}
 .gc-audio[aria-pressed="true"] .gc-silent,.gc-audio[aria-pressed="false"] .gc-waves{display:none}
 .gc-letter{
-  display:flex;flex-direction:column;align-items:center;justify-content:safe center;
-  padding:calc(82px + env(safe-area-inset-top)) 0 max(5dvh,env(safe-area-inset-bottom),24px);
+  display:flex;flex-direction:column;align-items:center;
+  padding:calc(82px + env(safe-area-inset-top)) 0 max(3dvh,env(safe-area-inset-bottom),16px);
   overflow:auto;
 }
-.gc-greeting{text-align:center;width:min(90%,880px);margin-bottom:var(--space);overflow-wrap:anywhere}
+.gc-greeting{text-align:center;width:min(90%,880px);margin:auto 0 var(--space);overflow-wrap:anywhere}
 .gc-greeting h2{font:700 clamp(41px,min(7vw,8.1dvh),82px)/1.1 var(--serif);letter-spacing:-.06em;margin:0;text-wrap:balance}
 .gc-greeting h2 span{color:var(--accent)}
 .gc-greeting p{font:italic clamp(19px,2.65dvh,26px)/1.35 var(--serif);margin:10px 0 0;color:#584737}
 .gc-long h2{font-size:clamp(26px,min(4.5vw,5dvh),48px)}
 .gc-long p{font-size:clamp(16px,2.25dvh,22px)}
 .gc-long+.gc-open{--mail-width:min(67vw,40dvh,410px)}
-.gc-open{display:flex;align-items:center;flex-direction:column;flex:none;border-radius:8px;position:relative}
+.gc-open{display:flex;align-items:center;flex-direction:column;flex:none;border-radius:8px;position:relative;margin-bottom:auto}
+.gc-reveal-brands{
+  flex:none;display:grid;align-items:center;justify-items:center;
+  /* Give the wide wordmarks more space than the round seals. */
+  grid-template-columns:1.8fr 1fr .85fr .98fr 1.65fr 1.45fr 2.15fr;
+  width:min(88%,760px);column-gap:clamp(14px,2.1vw,28px);
+  padding-top:clamp(28px,4.6dvh,54px);opacity:.84;
+}
+.gc-reveal-brands img{display:block;width:100%;min-width:0;height:clamp(40px,6dvh,58px);object-fit:contain}
 .gc-open:focus-visible{outline:none}
 .gc-open:focus-visible .gc-prompt{outline:2px solid var(--accent);outline-offset:4px}
 .gc-prompt{
@@ -115,6 +123,11 @@ body:has(.gc-reveal[open]) .gc-tilt{visibility:hidden}
   .gc-unwrapping .gc-open .gc-mail{transform:none}
 }
 @media(prefers-reduced-motion:reduce){.gc-reveal *,.gc-reveal *::before,.gc-reveal *::after{animation:none!important;transition:none!important}}
+@media(max-width:640px) and (orientation:portrait){
+  .gc-reveal-brands{width:min(89%,400px);grid-template-columns:repeat(12,minmax(0,1fr));gap:14px 0}
+  .gc-reveal-brands img{grid-column:span 3;height:clamp(34px,5.5dvh,48px)}
+  .gc-reveal-brands img:nth-child(n+5){grid-column:span 4;width:84%;height:clamp(24px,3.7dvh,34px)}
+}
 @media(max-width:560px){
   .gc-top{min-height:64px;padding-top:max(env(safe-area-inset-top),8px)}
   .gc-audio span{display:none}
@@ -123,6 +136,14 @@ body:has(.gc-reveal[open]) .gc-tilt{visibility:hidden}
   .gc-long h2{font-size:clamp(24px,6vw,32px)}
   .gc-wrap canvas{width:min(105vw,54dvh)}
 }
+@media(max-height:680px) and (orientation:portrait){
+  .gc-reveal{--space:3dvh;--mail-width:min(70vw,43dvh)}
+  .gc-greeting h2{font-size:min(10vw,6.4dvh)}
+  .gc-long h2{font-size:clamp(21px,6vw,26px)}
+  .gc-long+.gc-open{--mail-width:min(61vw,33dvh)}
+  .gc-prompt{min-height:48px}
+  .gc-reveal-brands{padding-top:22px;row-gap:10px}
+}
 @media(max-height:540px){
   .gc-top{min-height:50px;padding-top:env(safe-area-inset-top)}
   .gc-letter{padding-block:54px 12px}
@@ -130,4 +151,17 @@ body:has(.gc-reveal[open]) .gc-tilt{visibility:hidden}
   .gc-greeting h2{font-size:clamp(24px,7dvh,34px)}
   .gc-greeting p{font-size:16px;margin-top:3px}
   .gc-prompt{min-height:44px;padding-inline:24px;font-size:17px}
+  .gc-reveal-brands{width:min(83%,620px);padding-top:16px;column-gap:12px}
+  .gc-reveal-brands img{height:clamp(26px,9dvh,40px)}
+}
+@media(max-height:420px) and (orientation:landscape){
+  .gc-letter{
+    display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;justify-items:center;
+    padding-inline:max(4vw,env(safe-area-inset-left),env(safe-area-inset-right));
+    padding-bottom:max(12px,env(safe-area-inset-bottom));
+  }
+  .gc-greeting,.gc-open{margin:0}
+  .gc-long h2{font-size:20px}
+  .gc-long p{font-size:14px}
+  .gc-reveal-brands{grid-column:1/-1;width:min(100%,620px)}
 }

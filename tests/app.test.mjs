@@ -90,6 +90,13 @@ test('gift checkout exposes public routes and art only, never the ledger, webhoo
  }finally{await stop(site);await stop(upstream);}
 });
 
+test('The gift opening and card artwork use the same seven individually named logos',async()=>{
+ const {giftLogos}=await import('../src/booking/gift-art.js');
+ assert.deepEqual(giftLogos.map(([file])=>file),['laugh','halon','hayfa','mozitech','ramen-logo','cakao','barcraft']);
+ assert.equal(new Set(giftLogos.map(([,brand])=>brand)).size,7);
+ assert.ok(giftLogos.every(([,brand])=>brand.trim()));
+});
+
 test('Barcraft is listed separately from Ramen Fuujin with Mozitech’s contact number',async()=>{
  const {directory}=await import('../src/booking/gift-art.js');
  const barcraft=directory.find(([name])=>name==='Barcraft by Fuujin');

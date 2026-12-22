@@ -1,4 +1,4 @@
-import {engravingTile} from './gift-art.js';
+import {engravingTile,giftLogos} from './gift-art.js';
 import {esc,logo} from './shared.js';
 import {playGiftChime} from './gift-sound.js';
 
@@ -40,6 +40,9 @@ function invitation({name,sender,claimed}){
         ${envelope}
         <span class="gc-prompt">${claimed?'Open gift check':'Open your gift'}</span>
       </button>
+      <div class="gc-reveal-brands" role="group" aria-label="Participating brands">
+        ${giftLogos.map(([file,brand])=>`<img src="/assets/gift/${file}.png" alt="${esc(brand)}">`).join('')}
+      </div>
     </div>
     <div class="gc-shower" aria-hidden="true"></div>`;
 }
@@ -94,6 +97,7 @@ function unwrap(dialog,front){
   const down=h-base.top+base.height;
   motion('.gc-greeting',[{opacity:1},{opacity:0,transform:'translateY(-22px)'}],300);
   motion('.gc-prompt',[{opacity:1},{opacity:0,transform:'translateY(12px)'}],220);
+  motion('.gc-reveal-brands',[{opacity:1},{opacity:0}],220);
   motion('.gc-seal',[
     {transform:'scale(1)'},{transform:'scale(.91)',offset:.2},
     {transform:'translateY(-26%) scale(1.32) rotate(-12deg)',opacity:1,offset:.6},

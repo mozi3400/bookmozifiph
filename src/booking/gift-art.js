@@ -1,7 +1,16 @@
 // Draw the preview and both printed pages from the same 1200 × 720 layout.
 import mark from './gift-wordmark.js';
 const red='#d42121', ink='#151312';
-const names=['laugh','halon','hayfa','mozitech','ramen-logo','cakao','barcraft'];
+export const giftLogos=[
+  ['laugh','Laugh Tale Tattoo & Barber Shop'],
+  ['halon','Halon Café & Car Spa'],
+  ['hayfa','Hayfa Skin & Body Care'],
+  ['mozitech','Mozitech I.T. Solutions'],
+  ['ramen-logo','Ramen Fuujin'],
+  ['cakao','Cakao MNL'],
+  ['barcraft','Barcraft by Fuujin']
+];
+const names=giftLogos.map(([name])=>name);
 const logos={};
 export const price=value=>'₱'+value.toLocaleString('en-PH');
 const mozitechMobile='0942 691 2674';
