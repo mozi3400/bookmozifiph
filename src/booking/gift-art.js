@@ -214,8 +214,9 @@ export function back(canvas,{code,mode,claimed,status}){
   type(c,trias,462,466,'21px Arial',518);
   rowPhone(sharedPhone,466);
   rule(c,44,480,1156,480);
-  merchant(c,'barcraft',104,501,268,43);
-  const [,street,city,hours,phone]=directory[5];
+  merchant(c,'barcraft',104,488,268,40);
+  const [,street,city,hours,phone,highlight]=directory[5];
+  type(c,highlight,238,552,'bold 20px Arial',382,'#a62220','center');
   type(c,street+', '+city,462,512,'21px Arial',693);
   type(c,hours,462,543,'21px Arial',363);
   rowPhone(phone,543);
