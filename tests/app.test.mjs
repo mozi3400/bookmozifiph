@@ -66,3 +66,24 @@ test('serves the package module and forwards only the guest included-visit route
   assert.deepEqual(calls,['/api/public/booking/hayfa/visit']);
  }finally{await stop(site);await stop(upstream);}
 });
+
+test('gift checkout exposes public routes and art only, never the ledger, webhook or simulator', async()=>{
+ const calls=[];
+ const upstream=createServer((req,res)=>{calls.push(req.url);res.writeHead(200,{'Content-Type':'application/json'});res.end('{}');});
+ const url=await start(upstream); const site=createApp({PAY_BACKEND_URL:url,PUBLIC_URL:'https://book.mozifi.ph'});const base=await start(site);
+ try {
+   for (const path of ['/giftcheck','/booking/gifts.js','/booking/vendor/pdf-lib.js',...['laugh','halon','hayfa','mozitech','ramen-logo','cakao'].map(n=>'/assets/gift/'+n+'.png')])
+     assert.equal((await fetch(base+path)).status,200,path);
+   for(const old of ['/gift-check','/gift-check/','/giftcheck/']){
+     const redirect=await fetch(base+old+'?order=sample&cancel=1',{redirect:'manual'});
+     assert.equal(redirect.status,308);
+     assert.equal(redirect.headers.get('location'),'/giftcheck?order=sample&cancel=1');
+   }
+   const root='/api/public/booking/gifts/';
+   for (const p of [root+'config',root+'checkout',root+'status',root+'share',root+'unshare',root+'view',root+'simulate','/api/gifts/claim','/api/gifts/lookup','/api/gifts','/api/gifts/webhook']){
+     const result=await fetch(base+p,p===root+'config'?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+     assert.equal(result.status,[root+'config',root+'checkout',root+'status',root+'share',root+'unshare',root+'view'].includes(p)?200:404);
+   }
+   assert.deepEqual(calls,[root+'config',root+'checkout',root+'status',root+'share',root+'unshare',root+'view']);
+ }finally{await stop(site);await stop(upstream);}
+});

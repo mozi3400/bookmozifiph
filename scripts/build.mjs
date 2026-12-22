@@ -8,3 +8,4 @@ await cp(new URL('../src/assets/',import.meta.url),new URL('assets/',dist),{recu
 
 await mkdir(new URL('booking/vendor/',dist),{recursive:true});
 await cp(new URL('../node_modules/qrcode-generator/dist/qrcode.mjs',import.meta.url),new URL('booking/vendor/qrcode.mjs',dist));
+await cp(new URL('../node_modules/pdf-lib/dist/pdf-lib.esm.min.js',import.meta.url),new URL('booking/vendor/pdf-lib.js',dist));
