@@ -1,4 +1,5 @@
 import {shareGift} from './gift-share.js';
+import {giftCheckoutEnabled} from './gift-mode.js';
 import {api,logo,privateKey,esc} from './shared.js';
 import {prepareArtwork,price,front,back,directory,giftPDF} from './gift-art.js';
 
@@ -58,8 +59,7 @@ export async function mountGift(root){
   };
   tilt.onpointerleave=()=>{tilt.style.removeProperty('--x');tilt.style.removeProperty('--y');};
   const [config]=await Promise.all([configPromise,prepareArtwork()]);
-  const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-  const demo=config.mode==='demo', disabled=config.mode==='disabled'||(!local && config.mode!=='live');
+  const demo=config.mode==='demo', disabled=!giftCheckoutEnabled(config.mode,location.hostname);
   let check={amount:1000,name:'',sender:'',note:'',mode:config.mode};
   const statusLabel=()=>check.status==='complimentary'?'COMPLIMENTARY':'PAID';
   find('.gc-enlarge').onclick=()=>{

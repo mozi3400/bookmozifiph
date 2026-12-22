@@ -72,7 +72,7 @@ test('gift checkout exposes public routes and art only, never the ledger, webhoo
  const upstream=createServer((req,res)=>{calls.push(req.url);res.writeHead(200,{'Content-Type':'application/json'});res.end('{}');});
  const url=await start(upstream); const site=createApp({PAY_BACKEND_URL:url,PUBLIC_URL:'https://book.mozifi.ph'});const base=await start(site);
  try {
-   for (const path of ['/giftcheck','/booking/gifts.js','/booking/vendor/pdf-lib.js',...['laugh','halon','hayfa','mozitech','ramen-logo','cakao','barcraft'].map(n=>'/assets/gift/'+n+'.png')])
+   for (const path of ['/giftcheck','/booking/gifts.js','/booking/gift-mode.js','/booking/vendor/pdf-lib.js',...['laugh','halon','hayfa','mozitech','ramen-logo','cakao','barcraft'].map(n=>'/assets/gift/'+n+'.png')])
      assert.equal((await fetch(base+path)).status,200,path);
    for(const old of ['/gift-check','/gift-check/','/giftcheck/','/giftchecks','/giftchecks/']){
      const redirect=await fetch(base+old+'?order=sample&cancel=1',{redirect:'manual'});
