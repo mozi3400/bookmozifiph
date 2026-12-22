@@ -58,7 +58,8 @@ export async function mountGift(root){
   };
   tilt.onpointerleave=()=>{tilt.style.removeProperty('--x');tilt.style.removeProperty('--y');};
   const [config]=await Promise.all([configPromise,prepareArtwork()]);
-  const demo=config.mode==='demo', disabled=config.mode==='disabled';
+  const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+  const demo=config.mode==='demo', disabled=config.mode==='disabled'||(!local && config.mode!=='live');
   let check={amount:1000,name:'',sender:'',note:'',mode:config.mode};
   const statusLabel=()=>check.status==='complimentary'?'COMPLIMENTARY':'PAID';
   find('.gc-enlarge').onclick=()=>{
@@ -80,6 +81,7 @@ export async function mountGift(root){
   function editor(message=''){
     draw();
     panel.innerHTML=`<h1>Give something good<span>.</span></h1>
+      ${disabled?'<p class="gc-unavailable" role="status">Preview only · Online purchases are currently unavailable.</p>':''}
       <form><fieldset><legend>Choose an amount</legend><div class="gc-grid">
       ${config.amounts.map(n=>`<label><input type="radio" name="amount" value="${n}" ${check.amount===n?'checked':''}><span>${price(n)}</span></label>`).join('')}
       </div></fieldset>
@@ -96,9 +98,9 @@ export async function mountGift(root){
       </div>
       <textarea id="gift-note" name="note" rows="2" maxlength="100" aria-describedby="gift-count" placeholder="Write a message for them…">${esc(check.note)}</textarea>
       <div class="gc-agree"><input type="checkbox" id="agree" aria-labelledby="gc-accept gc-terms" required><label id="gc-accept" for="agree">I agree to the</label> <button type="button" id="gc-terms" class="gc-terms">terms and conditions</button></div>
-      <button class="gc-pay" ${disabled?'disabled':''}>Pay ${price(check.amount)} ${arrow}</button>
+      <button class="gc-pay" ${disabled?'disabled hidden':''}>Pay ${price(check.amount)} ${arrow}</button>
       <p role="status" class="gc-error">${esc(message)}</p>
-      <p class="gc-note">${warning||'Secure checkout with PayMongo'}</p></form>`;
+      <p class="gc-note">${disabled?'':warning||'Secure checkout with PayMongo'}</p></form>`;
     find('.gc-terms').onclick=()=>showDialog(terms);
     const name=find('#gift-name'), pay=find('.gc-pay'), form=find('form');
     window.addEventListener('pageshow',event=>{

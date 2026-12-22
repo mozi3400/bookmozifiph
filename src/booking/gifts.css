@@ -90,3 +90,4 @@ body:has(.gc-main) .bk-wordmark{font-size:clamp(15px,4.5vw,22px)}
 .gc-disable,.gc-local{color:#a62220}
 .gc-link{display:block;padding:10px;width:100%}.gc-link[hidden]{display:none}
 .gc-stage[hidden]+.gc-form{grid-column:1/-1;text-align:center}
+.gc-pay[hidden]{display:none}.gc-unavailable{color:#a62220;font-size:15px;line-height:1.5}

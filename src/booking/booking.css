@@ -123,6 +123,7 @@
 
 .bk-gift-intro{display:flex;justify-content:space-between;align-items:flex-start;gap:22px}
 .buy-gift{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-size:14px;font-weight:500;text-decoration:none;border:1px solid #222;border-radius:6px;padding:15px 18px;margin-top:14px;transition:background .2s,color .2s}
+.buy-gift[hidden]{display:none}
 .buy-gift svg{width:20px;transition:transform .25s}
 .buy-gift:hover{color:white;background:#161616}.buy-gift:hover svg{transform:rotate(-10deg)}
 @media(max-width:760px){.bk-gift-intro{display:contents}.bk-home:has(.buy-gift){display:flex;flex-direction:column}.bk-home-intro{order:1;margin-bottom:18px}.buy-gift{order:2;align-self:flex-start;margin:0 0 28px}.bk-home .bk-business-row{order:3}}
