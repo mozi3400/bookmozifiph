@@ -188,10 +188,8 @@ function merchant(c,name,x,y,w,h){
   const img=logos[name];
   if(!img)return;
   const ratio=Math.min(w/img.width,h/img.height),width=img.width*ratio,height=img.height*ratio;
-  c.save();
-  c.filter=name==='ramen-logo'||name==='cakao'?'grayscale(1) invert(1)':'grayscale(1) contrast(1.3)';
-  c.globalCompositeOperation='multiply';
-  c.drawImage(img,x+(w-width)/2,y+(h-height)/2,width,height);c.restore();
+  // Monochrome PNGs carry their own alpha. Draw the same pixels on mobile, desktop and PDF.
+  c.drawImage(img,x+(w-width)/2,y+(h-height)/2,width,height);
 }
 export function back(canvas,{code,mode,claimed,status}){
   const c=start(canvas);
@@ -206,7 +204,7 @@ export function back(canvas,{code,mode,claimed,status}){
   }
   rule(c,44,407,1156,407);
   merchant(c,'ramen-logo',39,424,215,84);
-  merchant(c,'cakao',250,413,225,112);
+  merchant(c,'cakao',284,424,164,84);
   type(c,directory[4][4],260,546,'bold 22px Arial',400,ink,'center');
   directory[4].slice(1,4).forEach((s,i)=>type(c,s,490,452+i*39,'22px Arial',665));
   rule(c,44,566,1156,566);
