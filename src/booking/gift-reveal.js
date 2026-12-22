@@ -178,5 +178,7 @@ export async function presentGift(root,front,check){
     dialog.onclose=null;
     dialog.close();
     dialog.remove();
+    // Free the reveal surfaces before allocating the two-sided JPEG on phones.
+    for(const canvas of dialog.querySelectorAll('canvas'))canvas.width=canvas.height=0;
   }
 }

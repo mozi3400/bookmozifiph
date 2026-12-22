@@ -262,12 +262,31 @@ export function back(canvas,{code,mode,claimed,status}){
   type(c,'·  badideas.mozifi.ph',337,683,'bold 22px Arial',217);
   type(c,code ? (claimed?'CLAIMED  ·  ':'')+(mode!=='live'?'VOID  ·  ':status==='complimentary'?'GIFT  ·  ':'PAID  ·  ')+code : 'Preview',1155,683,'bold 22px monospace',573,code?red:ink,'right');
 }
+// Avoid holding a base64 copy of each full-resolution face in memory. A stalled
+// encoder must not leave the other download stuck on "Preparing".
+export function canvasJPEG(canvas){
+  return new Promise((resolve,reject)=>{
+    const failed=()=>reject(Error('JPEG unavailable'));
+    const timer=setTimeout(failed,10000);
+    try{
+      canvas.toBlob(blob=>{
+        clearTimeout(timer);
+        if(blob?.type==='image/jpeg' && blob.size)resolve(blob);
+        else failed();
+      },'image/jpeg',.97);
+    }catch(error){
+      clearTimeout(timer);
+      reject(error);
+    }
+  });
+}
 export async function giftPDF(frontPage,backPage){
   const {PDFDocument}=await import('./vendor/pdf-lib.js');
   const pdf=await PDFDocument.create();
   pdf.setTitle('Bad Ideas Ventures — Gift Check');
   for(const face of [frontPage,backPage]){
-    const image=await pdf.embedJpg(face.toDataURL('image/jpeg',.97));
+    const jpeg=await canvasJPEG(face);
+    const image=await pdf.embedJpg(await jpeg.arrayBuffer());
     pdf.addPage([720,432]).drawImage(image,{x:0,y:0,width:720,height:432});
   }
   return new Blob([await pdf.save()],{type:'application/pdf'});

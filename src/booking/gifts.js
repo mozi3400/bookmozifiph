@@ -54,6 +54,7 @@ export async function mountGift(root){
     modal.setAttribute('aria-label',modal.querySelector('h2')?.textContent||'Gift check details');
     modal.showModal();
     modal.scrollTop=0;
+    return modal;
   }
   modal.onclick=e=>{
     if(e.target!==modal)return;
@@ -190,7 +191,7 @@ export async function mountGift(root){
       await presentGift(root,frontPage,check);
       panel.querySelector('h1').focus({preventScroll:true});
     }
-    prepareDownloads(find('.gc-downloads'),frontPage,backPage,check);
+    prepareDownloads(find('.gc-downloads'),frontPage,backPage,check,{showDialog,recipient,canShareLink:!!share});
   }
   if(shared!==null){
     if(!data){

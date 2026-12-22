@@ -15,3 +15,22 @@
   border-color:var(--accent);
 }
 .gc-downloads .gc-pay:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.gc-save-help{
+  grid-column:1/-1;justify-self:center;min-height:40px;
+  background:none;border:0;text-decoration:underline;text-underline-offset:4px;
+  font:16px var(--serif);
+}
+.gc-save-options img{
+  display:block;width:100%;max-width:340px;max-width:min(340px,34dvh);height:auto;margin:0 auto 16px;
+  -webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto;
+}
+.gc-modal .gc-save-options a,.gc-save-options button{
+  display:flex;align-items:center;justify-content:center;
+  width:100%;min-height:48px;margin:10px 0;padding:8px;
+  background:#fff;color:#111;border:1px solid #555;border-radius:6px;
+  font:700 17px var(--serif);text-decoration:none;text-align:center;
+}
+.gc-modal .gc-save-options [data-view]{color:white;background:#090909}
+.gc-save-options a+p{margin-top:18px}
+.gc-save-options p:last-child{margin-bottom:0}
+.gc-save-options [role=status]:empty{display:none}
