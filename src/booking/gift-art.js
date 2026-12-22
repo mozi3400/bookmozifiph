@@ -205,16 +205,20 @@ export function back(canvas,{code,mode,claimed,status}){
     [title,line,city,hours,tel].forEach((v,j)=>type(c,v,x+175,y+22+j*25,j===0?'bold 21px Caslon':j===4?'bold 21px Arial':'21px Arial',365));
   }
   rule(c,44,370,1156,370);
-  merchant(c,'ramen-logo',45,382,205,62);
-  merchant(c,'cakao',276,382,154,62);
-  type(c,directory[4][4],238,467,'bold 21px Arial',400,ink,'center');
-  directory[4].slice(1,4).forEach((s,i)=>type(c,s,462,398+i*34,'21px Arial',693));
+  merchant(c,'ramen-logo',45,394,205,62);
+  merchant(c,'cakao',276,394,154,62);
+  const rowPhone=(number,y)=>type(c,number,1155,y,'bold 21px Arial',155,ink,'right');
+  const [,imus,kawit,trias,sharedPhone]=directory[4];
+  type(c,imus,462,398,'21px Arial',693);
+  type(c,kawit,462,432,'21px Arial',693);
+  type(c,trias,462,466,'21px Arial',518);
+  rowPhone(sharedPhone,466);
   rule(c,44,480,1156,480);
   merchant(c,'barcraft',104,501,268,43);
   const [,street,city,hours,phone]=directory[5];
   type(c,street+', '+city,462,512,'21px Arial',693);
   type(c,hours,462,543,'21px Arial',363);
-  type(c,phone,835,543,'bold 21px Arial',315);
+  rowPhone(phone,543);
   rule(c,44,566,1156,566);
   type(c,'Present a printout or digital copy in person. Pay any excess on site.',45,604,'22px Arial',1110);
   type(c,'No cash change. Subject to Bad Ideas Ventures terms and conditions.',45,636,'22px Arial',1110);
