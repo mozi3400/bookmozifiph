@@ -12,16 +12,6 @@ let guestRemarks='',catalog=null,business=null,step=0,ids=[],resourceId='any',da
 let packKind='',packFocus='',offerId='';
 const offer=()=>business?.packages?.find(o=>o.id===offerId);
 let guideTrail = [], guidePending = '';
-let giftCheckoutReady=false;
-async function checkGiftAvailability(){
- try{
-  const {mode}=await api('/public/booking/gifts/config');
-  const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-  giftCheckoutReady=mode==='live'||(local && ['test','demo'].includes(mode));
-  const button=root.querySelector('.buy-gift');
-  if(button)button.hidden=!giftCheckoutReady;
- }catch{/* Booking remains available during gift checkout maintenance. */}
-}
 const chosenDetails = new Map(), guidedExtras = new Map();
 const names=['Services','Date & time','Your details','Review'];
 const selected=()=>ids.map(id=>catalog.services.find(s=>s.id===id)).filter(Boolean);
@@ -33,7 +23,7 @@ function summary(){const pack=offer();return `<aside class="bk-summary"><h3 clas
 function render(){
  if(!catalog){root.innerHTML=`${header()}<main class="bk-shell"><p class="${error?'bk-error':'bk-loading'}" role="${error?'alert':'status'}">${esc(error||'Getting things ready…')}</p>${error?'<button class="bk-button" data-action="reload">Retry</button>':''}</main>`;bind();return;}
  if(saved){renderSaved();return;}
- if(!business){root.innerHTML=`${header()}<main class="bk-shell bk-home bk-enter"><div class="bk-gift-intro"><h1>Make time for<br>something good.</h1><a href="/giftcheck" class="buy-gift" ${giftCheckoutReady?'':'hidden'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10v11h16V10M2 6.8h20v4H2zM12 7v14"/><path stroke="#dc2825" d="M12 7C4 7 4 2 7 2c2.4 0 4 3 5 5 1-2 2.6-5 5-5 3 0 3 5-5 5Z"/></svg>Purchase Gift Check</a></div><div class="bk-home-intro"><p class="bk-muted">Book your appointment below</p><p class="bk-payment-note">We accept QRPH (Gcash, Maya) and Debit/Credit Cards Payment</p></div>${error?`<p class="bk-error" role="alert">${esc(error)}</p>`:''}${['laugh-tale','halon','hayfa'].map(id=>catalog.businesses.find(b=>b.id===id)).filter(Boolean).map(b=>`<article class="bk-business-row"><button class="bk-business" data-business="${esc(b.id)}" ${b.published?'':'disabled'}><div><h2>${esc(b.name)}</h2>${b.published?'':'<span class="bk-soon">Online booking coming soon</span>'}</div><span class="bk-chevron" aria-hidden="true"></span></button><div class="bk-business-links">${b.facebookUrl?`<a href="${esc(b.facebookUrl)}" target="_blank" rel="noopener noreferrer">Facebook</a>`:''}${b.mapsUrl?`<a href="${esc(b.mapsUrl)}" target="_blank" rel="noopener noreferrer">Google Maps</a>`:''}${b.phone?`<a href="tel:${esc(b.phone)}">${esc(phoneDisplay(b.phone))}</a>`:''}<button class="bk-link" data-action="hours" data-hours-business="${esc(b.id)}">Operating hours</button></div><p class="bk-hours-summary">${esc(businessHours(b))}</p></article>`).join('')}</main>`;bind();return;}
+ if(!business){root.innerHTML=`${header()}<main class="bk-shell bk-home bk-enter"><div class="bk-gift-intro"><h1>Make time for<br>something good.</h1><a href="/giftcheck" class="buy-gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 10v11h16V10M2 6.8h20v4H2zM12 7v14"/><path stroke="#dc2825" d="M12 7C4 7 4 2 7 2c2.4 0 4 3 5 5 1-2 2.6-5 5-5 3 0 3 5-5 5Z"/></svg>Purchase Gift Check</a></div><div class="bk-home-intro"><p class="bk-muted">Book your appointment below</p><p class="bk-payment-note">We accept QRPH (Gcash, Maya) and Debit/Credit Cards Payment</p></div>${error?`<p class="bk-error" role="alert">${esc(error)}</p>`:''}${['laugh-tale','halon','hayfa'].map(id=>catalog.businesses.find(b=>b.id===id)).filter(Boolean).map(b=>`<article class="bk-business-row"><button class="bk-business" data-business="${esc(b.id)}" ${b.published?'':'disabled'}><div><h2>${esc(b.name)}</h2>${b.published?'':'<span class="bk-soon">Online booking coming soon</span>'}</div><span class="bk-chevron" aria-hidden="true"></span></button><div class="bk-business-links">${b.facebookUrl?`<a href="${esc(b.facebookUrl)}" target="_blank" rel="noopener noreferrer">Facebook</a>`:''}${b.mapsUrl?`<a href="${esc(b.mapsUrl)}" target="_blank" rel="noopener noreferrer">Google Maps</a>`:''}${b.phone?`<a href="tel:${esc(b.phone)}">${esc(phoneDisplay(b.phone))}</a>`:''}<button class="bk-link" data-action="hours" data-hours-business="${esc(b.id)}">Operating hours</button></div><p class="bk-hours-summary">${esc(businessHours(b))}</p></article>`).join('')}</main>`;bind();return;}
  const view = step === 0 ? servicesView() : {
    html: [null, timeView, guestView, reviewView][step](),
    action: 'continue', label: step === 3 ? 'Confirm booking' : 'Continue', disabled: step === 1 && !selectedTime,
@@ -323,6 +313,6 @@ if(location.pathname==='/giftcheck') {
   import('./gifts.js').then(({mountGift})=>mountGift(root)).catch(()=>{
     root.innerHTML='<p class="bk-loading">Gift checks could not load. <a href="">Try again</a></p>';
   });
-} else {init();checkGiftAvailability();}
+} else init();
 
 function hoursDialog(b){if(!b)return;openDialog(`<h2>${esc(b.name)}</h2><p class="bk-muted">Operating hours</p>${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'].map((day,i)=>`<div class="bk-detail"><span>${day}</span><span>${esc(hoursText(b.hours[i]||[]))}</span></div>`).join('')}`);}
