@@ -72,7 +72,9 @@ test('gift checkout exposes public routes and art only, never the ledger, webhoo
  const upstream=createServer((req,res)=>{calls.push(req.url);res.writeHead(200,{'Content-Type':'application/json'});res.end('{}');});
  const url=await start(upstream); const site=createApp({PAY_BACKEND_URL:url,PUBLIC_URL:'https://book.mozifi.ph'});const base=await start(site);
  try {
-   for (const path of ['/giftcheck','/booking/gifts.js','/booking/gift-mode.js','/booking/vendor/pdf-lib.js',...['laugh','halon','hayfa','mozitech','ramen-logo','cakao','barcraft'].map(n=>'/assets/gift/'+n+'.png')])
+   for (const path of ['/giftcheck','/booking/gifts.js','/booking/gift-mode.js',
+     '/booking/gift-reveal.js','/booking/gift-reveal.css','/booking/gift-sound.js',
+     '/booking/gift-downloads.js','/booking/gift-downloads.css','/booking/vendor/pdf-lib.js',...['laugh','halon','hayfa','mozitech','ramen-logo','cakao','barcraft'].map(n=>'/assets/gift/'+n+'.png')])
      assert.equal((await fetch(base+path)).status,200,path);
    for(const old of ['/gift-check','/gift-check/','/giftcheck/','/giftchecks','/giftchecks/']){
      const redirect=await fetch(base+old+'?order=sample&cancel=1',{redirect:'manual'});
@@ -96,4 +98,36 @@ test('Barcraft is listed separately from Ramen Fuujin with Mozitech’s contact 
  assert.equal(barcraft[4],mozitech[4]);
  assert.equal(barcraft[4],'0942 691 2674');
  assert.equal(barcraft[5],'Live Entertainment every weekend');
+});
+
+test('Each directory entry points to its own venue or the shared Ramen Fuujin and Cakao list',async()=>{
+  const {directory,brandLinks}=await import('../src/booking/gift-art.js');
+  const pins=new Set();
+  for(const row of directory){
+    const {url,label}=brandLinks(row);
+    if(row[0]==='Ramen Fuujin & Cakao'){
+      assert.equal(url,'https://linktr.ee/ramenfuujin');
+      assert.equal(label,'View locations');
+      continue;
+    }
+    const place=new URL(url);
+    assert.equal(place.protocol,'https:');
+    assert.equal(place.hash,'');
+    assert.equal(place.search,'');
+    assert.ok(place.hostname==='maps.app.goo.gl' ||
+      (place.hostname==='www.google.com' && place.pathname.startsWith('/maps/place/')));
+    assert.equal(label,'Google Maps');
+    pins.add(url);
+  }
+  assert.equal(directory.length,6);
+  assert.equal(pins.size,5);
+});
+
+test('Facebook links use each brand page, with Ramen Fuujin alone for the shared listing',async()=>{
+  const {directory,brandLinks}=await import('../src/booking/gift-art.js');
+  const links=directory.map(brandLinks);
+  assert.deepEqual(links.map(link=>link.facebook),[
+    'laughtaletattooshop','haloncarspa','hayfaskincare','mozitechsolutions','ramenfuujin','barcraft.ph'
+  ].map(id=>'https://www.facebook.com/'+id));
+  assert.equal(links[4].facebookName,'Ramen Fuujin');
 });

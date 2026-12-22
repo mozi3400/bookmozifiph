@@ -14,6 +14,38 @@ export const directory=[
  ['Barcraft by Fuujin','9124 Arnaldo Hwy., Brgy. Santiago','General Trias, Cavite','Daily 7 PM–4 AM next day',mozitechMobile,'Live Entertainment every weekend']
 ];
 
+// Public destinations only. Never include the private gift URL in an outbound link.
+const locations={
+  'Laugh Tale Tattoo & Barber Shop':{
+    url:'https://maps.app.goo.gl/SvHkHnZc9zhYviLN7',
+    page:'laughtaletattooshop'
+  },
+  'Halon Café & Car Spa (Auto Detailing)':{
+    url:'https://maps.app.goo.gl/P7Dt86mpCZzhiSvH7',
+    page:'haloncarspa'
+  },
+  'Hayfa Skin & Body Care':{
+    url:'https://maps.app.goo.gl/YxA8E8VHainUy9A49',
+    page:'hayfaskincare'
+  },
+  'Mozitech I.T. Solutions':{
+    url:'https://www.google.com/maps/place/MoziTech+I.T.+Solutions/@14.3355676,120.9088757,17z/data=!4m6!3m5!1s0x33962becbb8882e3:0x60c0270ad2ab9818!8m2!3d14.3355676!4d120.9088757!16s%2Fg%2F11rc01bcsj',
+    page:'mozitechsolutions'
+  },
+  'Ramen Fuujin & Cakao':{
+    url:'https://linktr.ee/ramenfuujin',
+    page:'ramenfuujin', facebookName:'Ramen Fuujin', label:'View locations'
+  },
+  'Barcraft by Fuujin':{
+    url:'https://www.google.com/maps/place/Barcraft+Resto+%26+Sports+Bar/@14.3354829,120.9088101,17z/data=!4m6!3m5!1s0x3397d500341541b3:0xd7816e95f08c2ba1!8m2!3d14.3354829!4d120.9088101!16s%2Fg%2F11x5d0nscp',
+    page:'barcraft.ph'
+  },
+};
+export function brandLinks([brand]){
+  const {url,page,facebookName=brand,label='Google Maps'}=locations[brand];
+  return {url,label,facebookName,facebook:'https://www.facebook.com/'+page};
+}
+
 export async function prepareArtwork(){
   await Promise.all([document.fonts.load('700 48px Caslon'),document.fonts.load('400 32px Caslon'),
     ...names.map(async name=>{
@@ -69,7 +101,7 @@ function background(c,paper){
   c.globalAlpha=.065;c.fillStyle=c.createPattern(grain,'repeat');c.fillRect(0,0,1200,720);c.restore();
 }
 const engraving=new Map();
-function rosette(c,amount){
+export function engravingTile(amount){
   if(!engraving.has(amount)){
     const tile=document.createElement('canvas');tile.width=tile.height=1200;
     const g=tile.getContext('2d');g.scale(2,2);g.translate(300,300);
@@ -91,7 +123,10 @@ function rosette(c,amount){
     }
     engraving.set(amount,tile);
   }
-  c.drawImage(engraving.get(amount),586,74,600,600);
+  return engraving.get(amount);
+}
+function rosette(c,amount){
+  c.drawImage(engravingTile(amount),586,74,600,600);
   c.save();c.translate(753,286);c.scale(1.22,1.22);
   // Leaping studio cat chasing the red dot.
   c.fillStyle=ink;
@@ -196,7 +231,7 @@ function merchant(c,name,x,y,w,h){
 export function back(canvas,{code,mode,claimed,status}){
   const c=start(canvas);
   wordmark(c,46,64,290);
-  type(c,'Accepted at all branches',1155,64,'bold 29px Caslon',580,ink,'right');
+  type(c,'Accepted at all brands',1155,64,'bold 29px Caslon',580,ink,'right');
   rule(c,44,90,1156,90);
   for(let i=0;i<4;i++){
     const x=i%2?620:40, y=i<2?98:234;
@@ -221,8 +256,8 @@ export function back(canvas,{code,mode,claimed,status}){
   type(c,hours,462,543,'21px Arial',363);
   rowPhone(phone,543);
   rule(c,44,566,1156,566);
-  type(c,'Present a printout or digital copy in person. Pay any excess on site.',45,604,'22px Arial',1110);
-  type(c,'No cash change. Subject to Bad Ideas Ventures terms and conditions.',45,636,'22px Arial',1110);
+  type(c,'Use at one brand and branch per transaction. Pay any excess on site.',45,604,'22px Arial',1110);
+  type(c,'No cash change. Unused value stays on this check. Terms apply.',45,636,'22px Arial',1110);
   type(c,'alfarochester@gmail.com',45,683,'bold 22px Arial',285);
   type(c,'·  badideas.mozifi.ph',337,683,'bold 22px Arial',217);
   type(c,code ? (claimed?'CLAIMED  ·  ':'')+(mode!=='live'?'VOID  ·  ':status==='complimentary'?'GIFT  ·  ':'PAID  ·  ')+code : 'Preview',1155,683,'bold 22px monospace',573,code?red:ink,'right');

@@ -1,3 +1,5 @@
+@import './gift-downloads.css';
+@import './gift-reveal.css';
 body:has(.gc-main){color:#101010;--accent:#d42121;--serif:Caslon,Georgia,serif}
 body:has(.gc-main) .bk-header{width:92%;max-width:1330px;padding:0;height:84px;border-color:#bcbcbc}
 .gc-back,.gc-another{font:17px var(--serif);text-decoration:none}
@@ -5,6 +7,7 @@ body:has(.gc-main) .bk-header{width:92%;max-width:1330px;padding:0;height:84px;b
 .gc-main{margin:auto;width:91%;max-width:1280px;min-height:calc(94svh - 84px);display:grid;grid-template-columns:55fr 38fr;align-items:center;gap:7%;padding:32px 0 42px}
 .gc-form{min-width:0}
 .gc-form h1{font:700 clamp(34px,3.42vw,49px)/1.1 var(--serif);letter-spacing:-.055em;margin:0 0 25px}
+.gc-form h1[tabindex="-1"]:focus{outline:none}
 .gc-form h1 span,.gc-error{color:var(--accent)}
 .gc-stage{min-width:0;perspective:1450px;position:relative;isolation:isolate}
 .gc-tilt,.gc-card,.gc-front,.gc-reverse{display:block;width:100%;aspect-ratio:5/3;border-radius:7px}
@@ -13,12 +16,11 @@ body:has(.gc-main) .bk-header{width:92%;max-width:1330px;padding:0;height:84px;b
 .gc-front,.gc-reverse{position:absolute;inset:0;backface-visibility:hidden;outline:1px solid #66431f12}
 .gc-card.turned,.gc-reverse{transform:rotateY(180deg)}
 .gc-stage.reading .gc-tilt{transform:none}
-.gc-controls{position:absolute;top:calc(100% + 42px);display:flex;justify-content:center;align-items:center;width:100%;gap:24px}
+.gc-controls{position:absolute;top:calc(100% + 42px);display:flex;justify-content:center;align-items:center;width:100%;gap:clamp(10px,3vw,24px);flex-wrap:wrap}
 .gc-controls button,.gc-terms,button.gc-another,.gc-close{background:transparent;border:0;padding:0}
 .gc-controls button{min-height:44px;font:17px var(--serif);align-items:center;gap:10px}
 .gc-controls button:not([hidden]){display:inline-flex}
 .gc-controls button:hover,.gc-terms:hover{color:var(--accent)}
-.gc-controls svg{transition:transform .45s}.reading .gc-controls svg{transform:rotateY(180deg)}
 .gc-form fieldset{border:none;margin:0 0 20px;padding:0;min-width:0}
 .gc-label,.gc-form legend{display:block;font:700 22px/1.25 var(--serif);letter-spacing:-.035em;margin-bottom:9px;padding:0}
 .gc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -34,8 +36,7 @@ body:has(.gc-main) .bk-header{width:92%;max-width:1330px;padding:0;height:84px;b
 .gc-agree input{width:19px;height:19px;margin:0 6px 0 0;accent-color:#151515}
 .gc-terms{text-decoration:underline;text-underline-offset:3px}
 .gc-pay{gap:14px;width:100%;min-height:55px;cursor:pointer;text-decoration:none;font-size:22px}
-.gc-pay:hover:not(:disabled){background:#292626}.gc-pay span{font-family:Arial;transition:transform .2s}
-.gc-pay:hover:not(:disabled) span{transform:translateX(4px);color:#ff655e}
+.gc-pay:hover:not(:disabled){background:#292626}
 .gc-note,.gc-error{font:15px/1.55 var(--serif);text-align:center;margin:14px 0 0}
 .gc-error:empty{display:none}
 .gc-issued{font-size:14px;overflow-wrap:anywhere}.gc-issued strong{color:#a62220}
@@ -48,6 +49,24 @@ body:has(.gc-main) .bk-header{width:92%;max-width:1330px;padding:0;height:84px;b
 .gc-modal section+section{border-top:1px solid #ddd;padding-top:16px}
 .gc-modal h3{font:700 21px/1.2 var(--serif);margin:0 0 4px;text-wrap:balance}.gc-modal p{font:15px/1.5 Arial,sans-serif;margin:0 0 16px;overflow-wrap:anywhere}
 .gc-modal a{color:#a62220}
+.gc-modal section:has(.gc-location) p{margin-bottom:0}
+.gc-modal[open]:has(.gc-directory){
+  display:grid;grid-template-columns:1fr auto;grid-template-rows:auto minmax(0,1fr);
+  overflow:hidden;padding-bottom:0;
+}
+.gc-modal:has(.gc-directory) .gc-close{grid-column:2;grid-row:1}
+.gc-modal:has(.gc-directory) h2{grid-column:1;grid-row:1}
+.gc-directory{
+  grid-column:1/-1;overflow:auto;overscroll-behavior:contain;
+  padding:0 5px 14px;margin-inline:-5px;min-width:0;
+}
+.gc-location{display:flex;align-items:center;gap:0 21px;flex-wrap:wrap;margin-bottom:9px}
+@media(max-width:530px){
+  .gc-location{column-gap:17px}
+  .gc-location a:first-child{flex-basis:100%}
+}
+.gc-location a{display:inline-flex;align-items:center;gap:5px;min-height:40px;font:15px Arial,sans-serif}
+.gc-location a:hover{color:#111}
 .gc-branch-title{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:12px}
 .gc-branch-title span{font:14px/1.4 Arial,sans-serif;color:#a62220;margin-bottom:4px}
 .gc-close{float:right;width:44px;height:44px;margin:-6px -8px 0 0;font-size:26px;border-radius:50%}
@@ -70,7 +89,8 @@ body:has(.gc-main) .bk-header{min-height:60px;height:60px;width:90%;gap:10px}.gc
 body:has(.gc-main) .bk-wordmark{font-size:clamp(15px,4.5vw,22px)}
 .gc-main{width:89%;max-width:510px;display:block;min-height:0;padding:0 0 max(24px,env(safe-area-inset-bottom))}
 .gc-stage{width:97%;margin:25px auto 0}.gc-controls{position:static;margin:14px 0 8px}
-.gc-controls button{font-size:15px;min-height:44px}
+.gc-controls{gap:0 clamp(8px,3.7vw,18px)}
+.gc-controls button{font-size:clamp(13px,3.9vw,16px);min-height:44px;gap:5px}
 .gc-form h1{font-size:clamp(28px,8.6vw,40px);margin-bottom:15px}
 .gc-label,.gc-form legend{font-size:18px;margin-bottom:8px}
 .gc-grid{gap:8px}.gc-grid span{min-height:44px;font-size:clamp(15px,4.4vw,19px)}
@@ -84,6 +104,12 @@ body:has(.gc-main) .bk-wordmark{font-size:clamp(15px,4.5vw,22px)}
 .gc-main *{transition:none!important;animation:none!important}.gc-tilt{transform:none}
 }
 .gc-personal{white-space:pre-wrap;overflow-wrap:anywhere;font:italic 22px/1.45 var(--serif)}
+.gc-footer{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 24px;margin-top:14px}
+.gc-footer .gc-another,.gc-footer .gc-terms{display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:44px;margin:0;font:clamp(15px,4vw,17px) var(--serif);text-underline-offset:4px}
+.gc-footer .gc-another:hover{color:var(--accent)}
+/* Match the pending controls to the real buttons during the landing. */
+.gc-downloads:empty::before,.gc-downloads:empty::after{content:"";min-height:55px}
+@media(max-width:780px){.gc-downloads:empty::before,.gc-downloads:empty::after{min-height:49px}}
 .gc-share,.gc-share-options>*{display:flex;justify-content:center;align-items:center;min-height:48px;background:white;border:1px solid #555;color:#111;border-radius:6px;text-decoration:none;font:700 18px var(--serif)}
 .gc-share{margin-top:12px;width:100%}
 .gc-share-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 16px}

@@ -1,0 +1,17 @@
+.gc-downloads{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,184px),1fr));
+  gap:10px;
+}
+.gc-downloads .gc-pay{
+  font-size:clamp(18px,1.45vw,20px);
+  text-align:center;
+  padding:8px;
+}
+.gc-downloads .gc-pay[aria-disabled]{opacity:.6;cursor:wait}
+.gc-downloads #save-gift-jpeg{background:white;color:#101010}
+.gc-downloads #save-gift-jpeg:hover:not([aria-disabled]){
+  background:#fff7f6;
+  border-color:var(--accent);
+}
+.gc-downloads .gc-pay:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
