@@ -1,15 +1,17 @@
 // Draw the preview and both printed pages from the same 1200 × 720 layout.
 import mark from './gift-wordmark.js';
 const red='#d42121', ink='#151312';
-const names=['laugh','halon','hayfa','mozitech','ramen-logo','cakao'];
+const names=['laugh','halon','hayfa','mozitech','ramen-logo','cakao','barcraft'];
 const logos={};
 export const price=value=>'₱'+value.toLocaleString('en-PH');
+const mozitechMobile='0942 691 2674';
 export const directory=[
  ['Laugh Tale Tattoo & Barber Shop','CW53+R6G, Advincula Ave.','San Sebastian, Kawit','Daily 9 AM–9 PM','0998 955 7374'],
  ['Halon Café & Car Spa (Auto Detailing)','2640 Advincula Ave.','Kawit, Cavite','Daily 8 AM–2 AM next day','0998 955 7374'],
  ['Hayfa Skin & Body Care','M.O. Rieta Bldg., Advincula Ave.','San Sebastian, Kawit','Daily 10 AM–9 PM','0927 322 5092'],
- ['Mozitech I.T. Solutions','Arnaldo Hwy., Brgy. Santiago','General Trias, Cavite','Mon–Sat 9 AM–5 PM','0942 691 2674'],
- ['Ramen Fuujin & Cakao','Shopwise Lancaster food court, Imus • Daily 9 AM–9 PM','Southbro Complex, Kawit • Daily 11 AM–10 PM','9124 Arnaldo Hwy., General Trias • Daily 11 AM–10 PM','0998 298 0171']
+ ['Mozitech I.T. Solutions','Arnaldo Hwy., Brgy. Santiago','General Trias, Cavite','Mon–Sat 9 AM–5 PM',mozitechMobile],
+ ['Ramen Fuujin & Cakao','Shopwise Lancaster food court, Imus • Daily 9 AM–9 PM','Southbro Complex, Kawit • Daily 11 AM–10 PM','9124 Arnaldo Hwy., General Trias • Daily 11 AM–10 PM','0998 298 0171'],
+ ['Barcraft by Fuujin','9124 Arnaldo Hwy., Brgy. Santiago','General Trias, Cavite','Daily 7 PM–4 AM next day',mozitechMobile]
 ];
 
 export async function prepareArtwork(){
@@ -197,16 +199,22 @@ export function back(canvas,{code,mode,claimed,status}){
   type(c,'Accepted at all branches',1155,64,'bold 29px Caslon',580,ink,'right');
   rule(c,44,90,1156,90);
   for(let i=0;i<4;i++){
-    const x=i%2?620:40, y=i<2?106:260;
+    const x=i%2?620:40, y=i<2?98:234;
     merchant(c,names[i],x,y+5,154,118);
     const [title,line,city,hours,tel]=directory[i];
-    [title,line,city,hours,tel].forEach((v,j)=>type(c,v,x+175,y+22+j*26,j===0?'bold 21px Caslon':j===4?'bold 21px Arial':'21px Arial',365));
+    [title,line,city,hours,tel].forEach((v,j)=>type(c,v,x+175,y+22+j*25,j===0?'bold 21px Caslon':j===4?'bold 21px Arial':'21px Arial',365));
   }
-  rule(c,44,407,1156,407);
-  merchant(c,'ramen-logo',39,424,215,84);
-  merchant(c,'cakao',284,424,164,84);
-  type(c,directory[4][4],260,546,'bold 22px Arial',400,ink,'center');
-  directory[4].slice(1,4).forEach((s,i)=>type(c,s,490,452+i*39,'22px Arial',665));
+  rule(c,44,370,1156,370);
+  merchant(c,'ramen-logo',45,382,205,62);
+  merchant(c,'cakao',276,382,154,62);
+  type(c,directory[4][4],238,467,'bold 21px Arial',400,ink,'center');
+  directory[4].slice(1,4).forEach((s,i)=>type(c,s,462,398+i*34,'21px Arial',693));
+  rule(c,44,480,1156,480);
+  merchant(c,'barcraft',104,501,268,43);
+  const [,street,city,hours,phone]=directory[5];
+  type(c,street+', '+city,462,512,'21px Arial',693);
+  type(c,hours,462,543,'21px Arial',363);
+  type(c,phone,835,543,'bold 21px Arial',315);
   rule(c,44,566,1156,566);
   type(c,'Present a printout or digital copy in person. Pay any excess on site.',45,604,'22px Arial',1110);
   type(c,'No cash change. Subject to Bad Ideas Ventures terms and conditions.',45,636,'22px Arial',1110);

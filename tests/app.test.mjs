@@ -72,9 +72,9 @@ test('gift checkout exposes public routes and art only, never the ledger, webhoo
  const upstream=createServer((req,res)=>{calls.push(req.url);res.writeHead(200,{'Content-Type':'application/json'});res.end('{}');});
  const url=await start(upstream); const site=createApp({PAY_BACKEND_URL:url,PUBLIC_URL:'https://book.mozifi.ph'});const base=await start(site);
  try {
-   for (const path of ['/giftcheck','/booking/gifts.js','/booking/vendor/pdf-lib.js',...['laugh','halon','hayfa','mozitech','ramen-logo','cakao'].map(n=>'/assets/gift/'+n+'.png')])
+   for (const path of ['/giftcheck','/booking/gifts.js','/booking/vendor/pdf-lib.js',...['laugh','halon','hayfa','mozitech','ramen-logo','cakao','barcraft'].map(n=>'/assets/gift/'+n+'.png')])
      assert.equal((await fetch(base+path)).status,200,path);
-   for(const old of ['/gift-check','/gift-check/','/giftcheck/']){
+   for(const old of ['/gift-check','/gift-check/','/giftcheck/','/giftchecks','/giftchecks/']){
      const redirect=await fetch(base+old+'?order=sample&cancel=1',{redirect:'manual'});
      assert.equal(redirect.status,308);
      assert.equal(redirect.headers.get('location'),'/giftcheck?order=sample&cancel=1');
@@ -86,4 +86,13 @@ test('gift checkout exposes public routes and art only, never the ledger, webhoo
    }
    assert.deepEqual(calls,[root+'config',root+'checkout',root+'status',root+'share',root+'unshare',root+'view']);
  }finally{await stop(site);await stop(upstream);}
+});
+
+test('Barcraft is listed separately from Ramen Fuujin with Mozitech’s contact number',async()=>{
+ const {directory}=await import('../src/booking/gift-art.js');
+ const barcraft=directory.find(([name])=>name==='Barcraft by Fuujin');
+ const mozitech=directory.find(([name])=>name==='Mozitech I.T. Solutions');
+ assert.deepEqual(barcraft.slice(1,4),['9124 Arnaldo Hwy., Brgy. Santiago','General Trias, Cavite','Daily 7 PM–4 AM next day']);
+ assert.equal(barcraft[4],mozitech[4]);
+ assert.equal(barcraft[4],'0942 691 2674');
 });

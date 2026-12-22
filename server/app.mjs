@@ -54,7 +54,7 @@ export function createApp(env=process.env){
    if(!['GET','HEAD'].includes(req.method))return json(405,'Method not allowed.');
    const pathname=decodeURIComponent(url.pathname);
    // Browsers carry the original fragment across this same-origin redirect.
-   if(['/gift-check','/gift-check/','/giftcheck/'].includes(pathname)){
+   if(['/gift-check','/gift-check/','/giftcheck/','/giftchecks','/giftchecks/'].includes(pathname)){
      res.writeHead(308,{Location:'/giftcheck'+url.search});res.end();return;
    }
    const file=resolve(root,'.'+(pathname==='/'||pathname==='/book'||pathname==='/giftcheck'?'/index.html':pathname));
