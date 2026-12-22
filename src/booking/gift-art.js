@@ -11,7 +11,7 @@ export const directory=[
  ['Hayfa Skin & Body Care','M.O. Rieta Bldg., Advincula Ave.','San Sebastian, Kawit','Daily 10 AM–9 PM','0927 322 5092'],
  ['Mozitech I.T. Solutions','Arnaldo Hwy., Brgy. Santiago','General Trias, Cavite','Mon–Sat 9 AM–5 PM',mozitechMobile],
  ['Ramen Fuujin & Cakao','Shopwise Lancaster food court, Imus • Daily 9 AM–9 PM','Southbro Complex, Kawit • Daily 11 AM–10 PM','9124 Arnaldo Hwy., General Trias • Daily 11 AM–10 PM','0998 298 0171'],
- ['Barcraft by Fuujin','9124 Arnaldo Hwy., Brgy. Santiago','General Trias, Cavite','Daily 7 PM–4 AM next day',mozitechMobile]
+ ['Barcraft by Fuujin','9124 Arnaldo Hwy., Brgy. Santiago','General Trias, Cavite','Daily 7 PM–4 AM next day',mozitechMobile,'Live Entertainment every weekend']
 ];
 
 export async function prepareArtwork(){

@@ -95,4 +95,5 @@ test('Barcraft is listed separately from Ramen Fuujin with Mozitech’s contact 
  assert.deepEqual(barcraft.slice(1,4),['9124 Arnaldo Hwy., Brgy. Santiago','General Trias, Cavite','Daily 7 PM–4 AM next day']);
  assert.equal(barcraft[4],mozitech[4]);
  assert.equal(barcraft[4],'0942 691 2674');
+ assert.equal(barcraft[5],'Live Entertainment every weekend');
 });

@@ -47,8 +47,8 @@ export async function mountGift(root){
   }
   find('.gc-flip').onclick=tilt.onclick=()=>flip(!card.classList.contains('turned'));
   function showBranches(){
-    showDialog('<h2>All branches</h2>'+directory.map(([brand,a,b,c,mobile])=>
-    `<section><h3>${brand}</h3><p>${a}<br>${b}<br>${c}<br><a href="tel:${mobile.replaceAll(' ','')}">${mobile}</a></p></section>`).join('')+`<p>For support, contact ${support}.</p>`);
+    showDialog('<h2>All branches</h2>'+directory.map(([brand,a,b,c,mobile,highlight])=>
+    `<section><div class="gc-branch-title"><h3>${brand}</h3>${highlight?`<span>${esc(highlight)}</span>`:''}</div><p>${a}<br>${b}<br>${c}<br><a href="tel:${mobile.replaceAll(' ','')}">${mobile}</a></p></section>`).join('')+`<p>For support, contact ${support}.</p>`);
   }
   tilt.onpointermove=e=>{
     if(reduced.matches||e.pointerType!=='mouse'||card.classList.contains('turned'))return;

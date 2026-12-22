@@ -48,6 +48,8 @@ body:has(.gc-main) .bk-header{width:92%;max-width:1330px;padding:0;height:84px;b
 .gc-modal section+section{border-top:1px solid #ddd;padding-top:16px}
 .gc-modal h3{font:700 21px/1.2 var(--serif);margin:0 0 4px;text-wrap:balance}.gc-modal p{font:15px/1.5 Arial,sans-serif;margin:0 0 16px;overflow-wrap:anywhere}
 .gc-modal a{color:#a62220}
+.gc-branch-title{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:12px}
+.gc-branch-title span{font:14px/1.4 Arial,sans-serif;color:#a62220;margin-bottom:4px}
 .gc-close{float:right;width:44px;height:44px;margin:-6px -8px 0 0;font-size:26px}
 .gc-modal .gc-personal{white-space:pre-wrap;font:italic 23px/1.45 var(--serif)}
 .gc-names{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
