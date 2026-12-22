@@ -77,11 +77,10 @@ export async function mountGift(root){
   const shared=new URLSearchParams(location.hash.slice(1)).get('gift');
   window.addEventListener('hashchange',()=>location.reload());
   const storeKey=id=>'gift-check:'+id;
-  const warning=demo?'Local preview · No real payment':config.mode==='test'?'PayMongo test mode · No real payment':disabled?'Checkout is currently unavailable.':'';
+  const warning=demo?'Local preview · No real payment':config.mode==='test'?'PayMongo test mode · No real payment':'';
   function editor(message=''){
     draw();
     panel.innerHTML=`<h1>Give something good<span>.</span></h1>
-      ${disabled?'<p class="gc-unavailable" role="status">Preview only · Online purchases are currently unavailable.</p>':''}
       <form><fieldset><legend>Choose an amount</legend><div class="gc-grid">
       ${config.amounts.map(n=>`<label><input type="radio" name="amount" value="${n}" ${check.amount===n?'checked':''}><span>${price(n)}</span></label>`).join('')}
       </div></fieldset>
@@ -98,7 +97,7 @@ export async function mountGift(root){
       </div>
       <textarea id="gift-note" name="note" rows="2" maxlength="100" aria-describedby="gift-count" placeholder="Write a message for them…">${esc(check.note)}</textarea>
       <div class="gc-agree"><input type="checkbox" id="agree" aria-labelledby="gc-accept gc-terms" required><label id="gc-accept" for="agree">I agree to the</label> <button type="button" id="gc-terms" class="gc-terms">terms and conditions</button></div>
-      <button class="gc-pay" ${disabled?'disabled hidden':''}>Pay ${price(check.amount)} ${arrow}</button>
+      <button class="gc-pay" ${disabled?'disabled':''}>Pay ${price(check.amount)} ${arrow}</button>
       <p role="status" class="gc-error">${esc(message)}</p>
       <p class="gc-note">${disabled?'':warning||'Secure checkout with PayMongo'}</p></form>`;
     find('.gc-terms').onclick=()=>showDialog(terms);
@@ -126,7 +125,7 @@ export async function mountGift(root){
     form.onsubmit=async e=>{
       e.preventDefault();
       if(!name.value.trim()){name.setCustomValidity('Enter a recipient’s name.');name.reportValidity();return;}
-      if(pay.disabled)return;
+      if(disabled || pay.disabled)return;
       const key=privateKey();
       pay.disabled=true;pay.textContent='Preparing checkout…';
       try{

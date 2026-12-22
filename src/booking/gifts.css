@@ -35,7 +35,7 @@ body:has(.gc-main) .bk-header{width:92%;max-width:1330px;padding:0;height:84px;b
 .gc-terms{text-decoration:underline;text-underline-offset:3px}
 .gc-pay{gap:14px;width:100%;min-height:55px;cursor:pointer;text-decoration:none;font-size:22px}
 .gc-pay:hover:not(:disabled){background:#292626}.gc-pay span{font-family:Arial;transition:transform .2s}
-.gc-pay:hover span{transform:translateX(4px);color:#ff655e}
+.gc-pay:hover:not(:disabled) span{transform:translateX(4px);color:#ff655e}
 .gc-note,.gc-error{font:15px/1.55 var(--serif);text-align:center;margin:14px 0 0}
 .gc-error:empty{display:none}
 .gc-issued{font-size:14px;overflow-wrap:anywhere}.gc-issued strong{color:#a62220}
@@ -90,4 +90,4 @@ body:has(.gc-main) .bk-wordmark{font-size:clamp(15px,4.5vw,22px)}
 .gc-disable,.gc-local{color:#a62220}
 .gc-link{display:block;padding:10px;width:100%}.gc-link[hidden]{display:none}
 .gc-stage[hidden]+.gc-form{grid-column:1/-1;text-align:center}
-.gc-pay[hidden]{display:none}.gc-unavailable{color:#a62220;font-size:15px;line-height:1.5}
+.gc-pay:disabled{cursor:not-allowed;opacity:.58}
